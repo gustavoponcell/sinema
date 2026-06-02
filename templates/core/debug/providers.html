@@ -1,0 +1,47 @@
+{% extends "core/debug/base.html" %}
+
+{% block debug_content %}
+<section class="rounded-lg border border-zinc-800 bg-zinc-900/70 p-5">
+    <h2 class="text-xl font-semibold">Providers</h2>
+    <p class="mt-2 text-sm text-zinc-400">
+        {{ tipo }} {{ external_id }}
+        {% if temporada and episodio %} · T{{ temporada }}E{{ episodio }}{% endif %}
+    </p>
+    <div class="mt-4 grid gap-3 text-sm md:grid-cols-3">
+        <div class="rounded border border-zinc-800 p-3">Abre direto: {{ resolution.should_open_directly|yesno:"sim,nao" }}</div>
+        <div class="rounded border border-zinc-800 p-3">Mostra selecao: {{ resolution.should_select_provider|yesno:"sim,nao" }}</div>
+        <div class="rounded border border-zinc-800 p-3">Historico/progresso atuais: {{ history_count }}/{{ progress_count }}</div>
+    </div>
+</section>
+
+<section class="mt-6 space-y-4">
+    {% for row in provider_rows %}
+        <article class="rounded-lg border border-zinc-800 bg-zinc-900/70 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="text-lg font-semibold">{{ row.availability.display_name }}</h3>
+                <span class="rounded-full border border-zinc-700 px-3 py-1 text-xs">{{ row.availability.status }}</span>
+            </div>
+            <dl class="mt-4 grid gap-2 text-sm md:grid-cols-2">
+                <div><dt class="text-zinc-400">reason</dt><dd>{{ row.availability.reason }}</dd></div>
+                <div><dt class="text-zinc-400">source</dt><dd>{{ row.availability.source }}</dd></div>
+                <div><dt class="text-zinc-400">selectable</dt><dd>{{ row.availability.is_selectable|yesno:"true,false" }}</dd></div>
+                <div><dt class="text-zinc-400">confirmed</dt><dd>{{ row.availability.is_confirmed|yesno:"true,false" }}</dd></div>
+                <div><dt class="text-zinc-400">priority</dt><dd>{{ row.availability.priority }}</dd></div>
+                <div><dt class="text-zinc-400">expires_at</dt><dd>{{ row.availability.expires_at|default:"-" }}</dd></div>
+                <div class="md:col-span-2">
+                    <dt class="text-zinc-400">iframe_url mascarada</dt>
+                    <dd class="break-all">
+                        {% if row.iframe.url %}{{ row.iframe.url }}{% elif row.iframe.error %}{{ row.iframe.error }}{% else %}-{% endif %}
+                    </dd>
+                </div>
+                <div><dt class="text-zinc-400">allow</dt><dd>{{ row.iframe.allow|default:"-" }}</dd></div>
+                <div><dt class="text-zinc-400">referrerpolicy</dt><dd>{{ row.iframe.referrer_policy|default:"-" }}</dd></div>
+                <div><dt class="text-zinc-400">sandbox</dt><dd>{{ row.iframe.sandbox|default:"-" }}</dd></div>
+                <div><dt class="text-zinc-400">has_key / has_app_id</dt><dd>{{ row.iframe.has_key|yesno:"true,false" }} / {{ row.iframe.has_app_id|yesno:"true,false" }}</dd></div>
+            </dl>
+        </article>
+    {% empty %}
+        <p>Nenhum provider habilitado.</p>
+    {% endfor %}
+</section>
+{% endblock %}

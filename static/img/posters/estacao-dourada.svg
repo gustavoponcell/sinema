@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Poster ficticio Estacao Dourada">
+  <rect width="400" height="600" fill="#09090b"/>
+  <path d="M74 152h252v300H74z" fill="#f8c14a"/>
+  <path d="M118 196h164v212H118z" fill="#181b22"/>
+  <path d="M150 228h100v148H150z" fill="#f45d48"/>
+  <path d="M56 82h222v18H56zm0 30h156v12H56zM56 506h288v5H56z" fill="#fff" opacity=".86"/>
+</svg>
+

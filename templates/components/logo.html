@@ -1,0 +1,10 @@
+{% load static %}
+<a href="{% url 'catalogo:home' %}" class="group flex shrink-0 items-center gap-3" aria-label="Sínema inicio">
+  <span class="relative grid size-12 place-items-center rounded-md border border-gold-400/70 bg-cinema-850 shadow-lg shadow-gold-400/10 transition group-hover:scale-105">
+    <img src="{% static 'img/branding/sinema-mark.svg' %}" alt="" class="size-10">
+    <span class="absolute -right-1 -top-1 size-2 rounded-full bg-gold-400 shadow-[0_0_12px_rgba(255,215,0,.7)]"></span>
+  </span>
+  <span class="sinema-title-gradient text-2xl font-black tracking-normal drop-shadow-[0_0_18px_rgba(255,215,0,.2)]">
+    Sínema
+  </span>
+</a>

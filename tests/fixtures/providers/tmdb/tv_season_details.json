@@ -1,0 +1,24 @@
+{
+  "id": 3624,
+  "season_number": 1,
+  "episodes": [
+    {
+      "episode_number": 1,
+      "season_number": 1,
+      "name": "Inicio",
+      "overview": "O primeiro episodio.",
+      "still_path": "/still-1.jpg",
+      "air_date": "2021-01-01",
+      "runtime": 24
+    },
+    {
+      "episode_number": 2,
+      "season_number": 1,
+      "name": "Continua",
+      "overview": "",
+      "still_path": null,
+      "air_date": "2021-01-08",
+      "runtime": null
+    }
+  ]
+}

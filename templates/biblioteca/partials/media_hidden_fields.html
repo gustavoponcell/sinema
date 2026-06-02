@@ -1,0 +1,6 @@
+<input type="hidden" name="titulo" value="{{ media.title }}">
+<input type="hidden" name="poster_url" value="{{ media.poster_url }}">
+{% if media.year %}
+  <input type="hidden" name="ano" value="{{ media.year }}">
+{% endif %}
+<input type="hidden" name="next" value="{{ request.get_full_path }}">

@@ -1,0 +1,59 @@
+{% extends "core/debug/base.html" %}
+
+{% block debug_content %}
+<section class="grid gap-4 md:grid-cols-2">
+    <div class="rounded-lg border border-zinc-800 bg-zinc-900/70 p-5">
+        <h2 class="text-xl font-semibold">Estado geral</h2>
+        <dl class="mt-4 space-y-2 text-sm">
+            <div class="flex justify-between gap-4"><dt>TMDB configurado</dt><dd>{{ tmdb_configured|yesno:"sim,nao" }}</dd></div>
+            <div class="flex justify-between gap-4"><dt>Midias locais</dt><dd>{{ counts.midias }}</dd></div>
+            <div class="flex justify-between gap-4"><dt>Caches de catalogo</dt><dd>{{ counts.catalogo }}</dd></div>
+            <div class="flex justify-between gap-4"><dt>Caches de busca</dt><dd>{{ counts.pesquisa }}</dd></div>
+            <div class="flex justify-between gap-4"><dt>Caches de metadados</dt><dd>{{ counts.metadata }}</dd></div>
+            <div class="flex justify-between gap-4"><dt>Caches de temporadas</dt><dd>{{ counts.temporadas }}</dd></div>
+            <div class="flex justify-between gap-4"><dt>Log local</dt><dd class="text-right">{{ log_path }}</dd></div>
+        </dl>
+    </div>
+    <div class="rounded-lg border border-zinc-800 bg-zinc-900/70 p-5">
+        <h2 class="text-xl font-semibold">Configuracoes sem secrets</h2>
+        <dl class="mt-4 max-h-96 space-y-2 overflow-auto text-sm">
+            {% for key, value in config_rows %}
+                <div class="flex justify-between gap-4 border-b border-zinc-800 pb-2">
+                    <dt class="text-zinc-400">{{ key }}</dt>
+                    <dd class="text-right">{{ value }}</dd>
+                </div>
+            {% endfor %}
+        </dl>
+    </div>
+</section>
+
+<section class="mt-6 rounded-lg border border-zinc-800 bg-zinc-900/70 p-5">
+    <h2 class="text-xl font-semibold">Caches principais</h2>
+    <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+            <thead class="text-zinc-400">
+                <tr>
+                    <th class="py-2">Grupo</th>
+                    <th class="py-2">Status</th>
+                    <th class="py-2">Total</th>
+                    <th class="py-2">Validos</th>
+                    <th class="py-2">Expirados</th>
+                    <th class="py-2">Ultima atualizacao</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for group in cache_groups %}
+                    <tr class="border-t border-zinc-800">
+                        <td class="py-2">{{ group.label }}</td>
+                        <td class="py-2">{{ group.status }}</td>
+                        <td class="py-2">{{ group.total }}</td>
+                        <td class="py-2">{{ group.valid }}</td>
+                        <td class="py-2">{{ group.expired }}</td>
+                        <td class="py-2">{{ group.latest.atualizado_em|default:"-" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

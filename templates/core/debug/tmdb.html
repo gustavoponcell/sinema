@@ -1,0 +1,24 @@
+{% extends "core/debug/base.html" %}
+
+{% block debug_content %}
+<section class="rounded-lg border border-zinc-800 bg-zinc-900/70 p-5">
+    <h2 class="text-xl font-semibold">TMDB</h2>
+    <p class="mt-2 text-sm text-zinc-400">{{ tipo }} {{ external_id }}</p>
+    <dl class="mt-4 grid gap-2 text-sm md:grid-cols-2">
+        <div><dt class="text-zinc-400">Token configurado</dt><dd>{{ tmdb_configured|yesno:"sim,nao" }}</dd></div>
+        <div><dt class="text-zinc-400">Midia local</dt><dd>{{ midia|default:"nao encontrada" }}</dd></div>
+        <div><dt class="text-zinc-400">Cache local</dt><dd>{% if cache_row %}{{ cache_row.expiracao }}{% else %}sem cache{% endif %}</dd></div>
+        <div><dt class="text-zinc-400">Erro</dt><dd>{{ error|default:"-" }}</dd></div>
+    </dl>
+    {% if result and result.metadata %}
+        <div class="mt-6 rounded border border-zinc-800 p-4 text-sm">
+            <h3 class="font-semibold">{{ result.metadata.title }}</h3>
+            <p class="mt-2 text-zinc-400">Ano: {{ result.metadata.year|default:"-" }}</p>
+            <p class="mt-2">Poster: {{ result.metadata.poster_url|yesno:"sim,nao" }}</p>
+            <p>Backdrop: {{ result.metadata.backdrop_url|yesno:"sim,nao" }}</p>
+            <p>Sinopse: {{ result.metadata.sinopse|yesno:"sim,nao" }}</p>
+            <p>Generos: {{ result.metadata.genres|join:", "|default:"-" }}</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

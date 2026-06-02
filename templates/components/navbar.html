@@ -1,0 +1,38 @@
+<header class="fixed inset-x-0 top-0 z-40 border-b border-gold-400/10 bg-cinema-900/95 shadow-[0_2px_24px_rgba(255,215,0,.05)] backdrop-blur-xl">
+  <div class="mx-auto flex max-w-[1440px] items-center gap-5 px-5 py-4 lg:px-6">
+    {% include "components/logo.html" %}
+
+    <nav class="hidden items-center gap-1 text-sm font-semibold text-zinc-300 lg:flex" aria-label="Navegacao principal">
+      {% include "components/nav_link.html" with label="Inicio" href="/" %}
+      {% include "components/nav_link.html" with label="Filmes" href="/filmes/" %}
+      {% include "components/nav_link.html" with label="Series" href="/series/" %}
+      {% include "components/nav_link.html" with label="Animes" href="/animes/" %}
+      {% include "components/nav_link.html" with label="Doramas" href="/doramas/" %}
+      {% include "components/nav_link.html" with label="Canais" href="/canais/" %}
+    </nav>
+
+    <nav class="hidden items-center gap-1 text-sm font-semibold text-zinc-400 xl:flex" aria-label="Biblioteca">
+      {% include "components/nav_link.html" with label="Favoritos" href="/favoritos/" %}
+      {% include "components/nav_link.html" with label="Minha Lista" href="/minha-lista/" %}
+      {% include "components/nav_link.html" with label="Continuar" href="/continuar-assistindo/" %}
+      {% include "components/nav_link.html" with label="Historico" href="/historico/" %}
+    </nav>
+
+    <div class="ml-auto hidden w-full max-w-sm md:block">
+      {% include "components/search_input.html" with class="w-full" input_id="site-search" %}
+    </div>
+  </div>
+
+  <nav class="sinema-scrollbar flex gap-2 overflow-x-auto px-5 pb-4 text-sm font-semibold text-zinc-300 lg:hidden" aria-label="Navegacao secundaria">
+    {% include "components/nav_link.html" with label="Inicio" href="/" compact=True %}
+    {% include "components/nav_link.html" with label="Filmes" href="/filmes/" compact=True %}
+    {% include "components/nav_link.html" with label="Series" href="/series/" compact=True %}
+    {% include "components/nav_link.html" with label="Animes" href="/animes/" compact=True %}
+    {% include "components/nav_link.html" with label="Doramas" href="/doramas/" compact=True %}
+    {% include "components/nav_link.html" with label="Canais" href="/canais/" compact=True %}
+    {% include "components/nav_link.html" with label="Favoritos" href="/favoritos/" compact=True %}
+    {% include "components/nav_link.html" with label="Minha Lista" href="/minha-lista/" compact=True %}
+    {% include "components/nav_link.html" with label="Continuar" href="/continuar-assistindo/" compact=True %}
+    {% include "components/nav_link.html" with label="Historico" href="/historico/" compact=True %}
+  </nav>
+</header>

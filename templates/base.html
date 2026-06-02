@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Sínema{% endblock %}</title>
+    <link rel="icon" href="{% static 'img/branding/sinema-mark.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  </head>
+  <body class="bg-cinema-950 text-zinc-100" hx-boost="true" hx-indicator="#global-loading">
+    <a
+      href="#conteudo"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-gold-400 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-cinema-950"
+    >
+      Ir para o conteudo
+    </a>
+
+    {% include "components/navbar.html" %}
+
+    <main id="conteudo" class="min-h-screen pt-32 md:pt-28">
+      <div id="global-loading" class="htmx-indicator fixed right-6 top-28 z-50 rounded-lg border border-gold-400/20 bg-cinema-850 px-4 py-3 text-sm font-bold text-gold-400 shadow-xl shadow-black/30">
+        Carregando catalogo...
+      </div>
+
+      {% if messages %}
+        <section class="mx-auto max-w-7xl px-6 pt-6" aria-label="Mensagens">
+          <div class="space-y-3">
+            {% for message in messages %}
+              <p class="rounded-lg border border-gold-400/10 bg-cinema-850/80 px-4 py-3 text-sm text-zinc-200">
+                {{ message }}
+              </p>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    {% include "components/footer.html" %}
+
+    <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
+    <script src="{% static 'js/app.js' %}" defer></script>
+  </body>
+</html>

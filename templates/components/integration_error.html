@@ -1,0 +1,7 @@
+<section class="rounded-xl border border-ember-500/30 bg-ember-500/10 p-5 shadow-xl shadow-black/20">
+  <h2 class="text-lg font-bold text-white">{{ alert_title|default:"Nao foi possivel carregar os titulos" }}</h2>
+  <p class="mt-2 text-sm leading-6 text-zinc-300">{{ message }}</p>
+  <a class="mt-4 inline-flex rounded-lg bg-ember-500 px-4 py-2 text-sm font-bold text-white hover:bg-ember-500/90" href="{{ request.path }}?refresh=1">
+    Tentar novamente
+  </a>
+</section>

@@ -1,0 +1,6 @@
+<a
+  href="{{ href }}"
+  class="{% if compact %}shrink-0 {% endif %}relative rounded-lg px-3 py-2 transition {% if active or request.path == href %}bg-gold-400/10 text-gold-400 shadow-[inset_0_-1px_0_rgba(255,215,0,.45)]{% else %}text-zinc-300 hover:bg-white/5 hover:text-gold-400{% endif %}"
+>
+  {{ label }}
+</a>

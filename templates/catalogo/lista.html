@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - Sínema{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-[1440px] px-6 py-8">
+    <div class="mb-6 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="sinema-section-kicker">Catalogo</p>
+        <h1 class="sinema-title-gradient mt-2 text-4xl font-black md:text-6xl">{{ section_title }}</h1>
+      </div>
+    </div>
+
+    {% if cached %}
+      <div class="mb-5 rounded-lg border border-gold-400/20 bg-gold-400/10 px-4 py-3 text-sm leading-6 text-gold-400">
+        Alguns titulos podem estar desatualizados.
+        <a class="font-bold underline underline-offset-4" href="{{ request.path }}?refresh=1">Tentar novamente</a>
+      </div>
+    {% endif %}
+
+    {% if error %}
+      {% include "components/integration_error.html" with message=error %}
+    {% elif items %}
+      <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+        {% for media in items %}
+          {% include "components/media_card.html" with media=media %}
+        {% endfor %}
+      </div>
+      {% for batch in metadata_batches %}
+        <span class="hidden" hx-get="{{ batch.url }}" hx-trigger="load delay:{{ batch.delay_ms }}ms" hx-swap="none"></span>
+      {% endfor %}
+      {% include "components/pagination.html" with page_obj=page_obj pagination=pagination %}
+    {% else %}
+      {% include "components/empty_state.html" with title="Nenhum titulo encontrado" description="Tente novamente em instantes ou escolha outra categoria." %}
+    {% endif %}
+  </section>
+{% endblock %}

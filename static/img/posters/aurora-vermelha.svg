@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Poster ficticio Aurora Vermelha">
+  <rect width="400" height="600" fill="#09090b"/>
+  <path d="M0 420 400 250v350H0z" fill="#f45d48"/>
+  <circle cx="285" cy="165" r="82" fill="#f8c14a"/>
+  <path d="M62 92h210v18H62zm0 32h154v12H62z" fill="#fff" opacity=".84"/>
+  <path d="M54 484h292v5H54zm0 24h220v5H54z" fill="#09090b" opacity=".58"/>
+</svg>
+

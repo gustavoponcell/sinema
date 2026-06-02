@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Pagina nao encontrada - Sínema{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-[1440px] px-6 py-10">
+    {% include "components/empty_state.html" with title="Pagina nao encontrada" description="O endereco solicitado nao existe no Sínema local." %}
+    <div class="mt-5 text-center">
+      <a class="sinema-button-primary px-4 py-2" href="/">
+        Voltar ao inicio
+      </a>
+    </div>
+  </section>
+{% endblock %}

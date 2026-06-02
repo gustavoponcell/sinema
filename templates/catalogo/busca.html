@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Busca - Sínema{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-[1440px] px-6 py-8">
+    <div class="mb-6">
+      <p class="sinema-section-kicker">Busca global</p>
+      <h1 class="sinema-title-gradient mt-2 text-4xl font-black md:text-6xl">Buscar conteudo</h1>
+    </div>
+
+    <div class="mb-8 max-w-3xl">
+      {% include "components/search_input.html" with input_id="search-page-input" query=query placeholder="Digite um titulo ou termo" %}
+    </div>
+
+    {% if warning %}
+      <div class="mb-5">
+        {% include "components/metadata_notice.html" with message=warning %}
+      </div>
+    {% endif %}
+
+    {% if error %}
+      {% include "components/integration_error.html" with message=error %}
+    {% elif searched and items %}
+      <p class="mb-5 text-sm text-zinc-400">Resultados para "{{ query }}".</p>
+      <div class="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+        {% for media in items %}
+          {% include "components/media_card.html" with media=media %}
+        {% endfor %}
+      </div>
+      {% for batch in metadata_batches %}
+        <span class="hidden" hx-get="{{ batch.url }}" hx-trigger="load delay:{{ batch.delay_ms }}ms" hx-swap="none"></span>
+      {% endfor %}
+      {% include "components/pagination.html" with page_obj=page_obj pagination=pagination %}
+    {% elif searched %}
+      {% include "components/empty_state.html" with title="Nenhum resultado encontrado" description="Tente outro titulo, nome original ou termo relacionado." %}
+    {% else %}
+      {% include "components/empty_state.html" with title="Digite um termo para buscar" description="Use pelo menos 2 caracteres para encontrar filmes, series, animes ou doramas." %}
+    {% endif %}
+  </section>
+{% endblock %}

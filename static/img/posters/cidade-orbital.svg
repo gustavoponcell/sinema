@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Poster ficticio Cidade Orbital">
+  <rect width="400" height="600" fill="#06121a"/>
+  <circle cx="200" cy="250" r="116" fill="none" stroke="#48d597" stroke-width="18"/>
+  <circle cx="200" cy="250" r="44" fill="#f8c14a"/>
+  <path d="M0 410h400v190H0z" fill="#111827"/>
+  <path d="M54 82h220v18H54zm0 30h130v12H54zM54 492h292v5H54zm0 24h240v5H54z" fill="#fff" opacity=".82"/>
+</svg>
+

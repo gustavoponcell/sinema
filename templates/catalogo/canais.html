@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Canais ao vivo - Sínema{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-[1440px] px-6 py-8">
+    <div class="mb-6 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <p class="sinema-section-kicker">Ao vivo</p>
+        <h1 class="sinema-title-gradient mt-2 text-4xl font-black md:text-6xl">Canais ao vivo</h1>
+        <p class="mt-3 max-w-2xl text-sm leading-6 text-zinc-400">Escolha um canal para assistir agora.</p>
+      </div>
+      <form class="flex w-full max-w-lg gap-2" action="{% url 'catalogo:canais' %}" method="get">
+        {% if selected_genre %}<input type="hidden" name="genre" value="{{ selected_genre }}">{% endif %}
+        <label class="sr-only" for="channel-search">Buscar canal</label>
+        <input
+          id="channel-search"
+          name="q"
+          value="{{ query }}"
+          placeholder="Buscar canal"
+          class="h-12 min-w-0 flex-1 rounded-lg border border-gold-400/10 bg-white/[0.06] px-4 text-sm text-white placeholder:text-zinc-500 focus:border-gold-400"
+        >
+        <button class="sinema-button-primary h-12 px-5 py-2" type="submit">Buscar</button>
+      </form>
+    </div>
+
+    <div class="sinema-scrollbar mb-7 flex gap-2 overflow-x-auto pb-2">
+      <a class="{% if not selected_genre %}bg-gold-400 text-cinema-950{% else %}border border-gold-400/15 text-zinc-200 hover:border-gold-400/50 hover:text-gold-400{% endif %} rounded-full px-4 py-2 text-sm font-black" href="{% url 'catalogo:canais' %}{% if query %}?q={{ query|urlencode }}{% endif %}">
+        Todos
+      </a>
+      {% for category in categories %}
+        <a class="{% if selected_genre_slug == category.slug %}bg-gold-400 text-cinema-950{% else %}border border-gold-400/15 text-zinc-200 hover:border-gold-400/50 hover:text-gold-400{% endif %} rounded-full px-4 py-2 text-sm font-black" href="{% url 'catalogo:canais' %}?genre={{ category.slug|default:category.name|urlencode }}{% if query %}&q={{ query|urlencode }}{% endif %}">
+          {{ category.name }}
+        </a>
+      {% endfor %}
+    </div>
+
+    {% if cached %}
+      <div class="mb-5 rounded-lg border border-gold-400/20 bg-gold-400/10 px-4 py-3 text-sm leading-6 text-gold-400">
+        Alguns canais podem estar desatualizados.
+        <a class="font-bold underline underline-offset-4" href="{{ request.path }}?refresh=1{% if query %}&q={{ query|urlencode }}{% endif %}{% if selected_genre %}&genre={{ selected_genre|urlencode }}{% endif %}">Tentar novamente</a>
+      </div>
+    {% endif %}
+
+    {% if error %}
+      {% include "components/integration_error.html" with alert_title="Nao foi possivel carregar os canais" message=error %}
+    {% elif channels %}
+      <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        {% for channel in channels %}
+          {% include "components/channel_card.html" with channel=channel %}
+        {% endfor %}
+      </div>
+      {% include "components/pagination.html" with page_obj=page_obj pagination=pagination %}
+    {% else %}
+      {% if selected_genre %}
+        {% include "components/empty_state.html" with title="Nenhum canal encontrado" description="Nenhum canal encontrado nesta categoria." %}
+      {% else %}
+        {% include "components/empty_state.html" with title="Nenhum canal encontrado" description="Tente outra busca ou categoria." %}
+      {% endif %}
+    {% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,11 @@
+<div id="historico-list">
+  {% if historico %}
+    <div class="space-y-3">
+      {% for row in historico %}
+        {% include "player/partials/history_row.html" with row=row %}
+      {% endfor %}
+    </div>
+  {% else %}
+    {% include "components/empty_state.html" with title="Historico vazio" description="Quando voce abrir um player, o acesso sera registrado aqui." %}
+  {% endif %}
+</div>

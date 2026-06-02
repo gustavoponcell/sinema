@@ -1,0 +1,17 @@
+{
+  "categories": [
+    {"id": "24-horas", "name": "24 Horas"},
+    {"id": "animes", "name": "Animes"},
+    {"id": "canais-abertos", "name": "Canais Abertos"},
+    {"id": "casa-do-patrao", "name": "Casa do Patrão"},
+    {"id": "filmes", "name": "Filmes"},
+    {"id": "globo", "name": "Globo"},
+    {"id": "infantil", "name": "Infantil"},
+    {"id": "ingles", "name": "Ingles"},
+    {"id": "noticias", "name": "Noticias"},
+    {"id": "realitys", "name": "Realitys"},
+    {"id": "series", "name": "Series"},
+    {"id": "variedades", "name": "Variedades"},
+    {"id": "adulto", "name": "Adulto"}
+  ]
+}

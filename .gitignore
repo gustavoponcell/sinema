@@ -1,0 +1,73 @@
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Django / local runtime
+.env
+.env.*
+!.env.example
+db.sqlite3
+*.sqlite3
+*.sqlite
+db.sqlite3-journal
+local_settings.py
+logs/
+*.log
+media/
+staticfiles/
+collected_static/
+cache/
+.cache/
+
+# Node / Tailwind
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.parcel-cache/
+.vite/
+
+# Temporary compiled assets
+static/css/*.min.css
+static/css/*.map
+static/js/*.min.js
+static/js/*.map
+
+# System / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Secrets / certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+credentials*.json
+token*.json
+secrets*.json
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.old

@@ -1,0 +1,35 @@
+<article id="continue-item-{{ item.midia.id }}" class="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 rounded-xl border border-gold-400/10 bg-cinema-850/70 p-4 shadow-xl shadow-black/20 transition hover:border-gold-400/35">
+  <a href="{{ item.detail_url }}" class="block overflow-hidden rounded-lg border border-gold-400/10 bg-cinema-850">
+    <img
+      src="{{ item.poster_url|default:'/static/img/posters/placeholder.svg' }}"
+      alt="Poster de {{ item.title }}"
+      class="aspect-[2/3] h-full w-full object-cover"
+      loading="lazy"
+    >
+  </a>
+  <div class="min-w-0">
+    <p class="sinema-section-kicker">{{ item.type_label }}</p>
+    <h2 class="mt-1 line-clamp-2 text-lg font-bold text-white">{{ item.title }}</h2>
+    <p class="mt-2 text-sm text-zinc-400">{{ item.resume_label }}</p>
+    <p class="mt-1 text-xs text-zinc-500">{{ item.accessed_at|date:"d/m/Y H:i" }}</p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <a class="sinema-button-primary px-4 py-2" href="{{ item.resume_url }}">
+        Retomar
+      </a>
+      {% if item.progress %}
+        <form
+          method="post"
+          action="{% url 'player:reiniciar_progresso' item.midia.id %}"
+          hx-post="{% url 'player:reiniciar_progresso' item.midia.id %}"
+          hx-target="#continue-item-{{ item.midia.id }}"
+          hx-swap="outerHTML"
+        >
+          {% csrf_token %}
+          <button class="rounded-lg border border-gold-400/10 px-4 py-2 text-sm font-bold text-zinc-300 hover:bg-gold-400/10" type="submit">
+            Reiniciar
+          </button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</article>

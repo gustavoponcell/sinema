@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}{{ detail.title }} - Sínema{% endblock %}
+
+{% block content %}
+  <article>
+    <section class="relative min-h-[36rem] overflow-hidden border-b border-gold-400/10">
+      {% if detail.backdrop_url %}
+        <img src="{{ detail.backdrop_url }}" alt="" class="absolute inset-0 h-full w-full object-cover opacity-30">
+        <div class="absolute inset-0 bg-gradient-to-r from-cinema-950 via-cinema-950/90 to-transparent"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-cinema-950 via-cinema-950/70 to-cinema-950/30"></div>
+      {% else %}
+        <img src="/static/img/backdrops/placeholder.svg" alt="" class="absolute inset-0 h-full w-full object-cover opacity-20">
+        <div class="absolute inset-0 bg-gradient-to-t from-cinema-950 via-cinema-950/90 to-cinema-950/60"></div>
+      {% endif %}
+
+      <div class="relative mx-auto grid max-w-[1440px] gap-8 px-6 py-10 lg:grid-cols-[18rem_minmax(0,1fr)]">
+        <div class="aspect-[2/3] overflow-hidden rounded-xl border border-gold-400/15 bg-cinema-850 shadow-2xl shadow-black/50">
+          <img
+            src="{{ detail.poster_url|default:'/static/img/posters/placeholder.svg' }}"
+            alt="Poster de {{ detail.title }}"
+            class="h-full w-full object-cover"
+          >
+        </div>
+
+        <div class="flex flex-col justify-end">
+          <div class="mb-4">
+            {% include "components/content_badge.html" with media_type=midia.tipo label=detail.type_label %}
+          </div>
+          <h1 class="sinema-title-gradient max-w-4xl text-5xl font-black md:text-7xl">{{ detail.title }}</h1>
+          <div class="mt-4 flex flex-wrap gap-3 text-sm text-zinc-300">
+            {% if detail.year %}<span>{{ detail.year }}</span>{% endif %}
+            {% for genre in detail.genres %}
+              <span class="rounded-full border border-gold-400/15 bg-cinema-900/70 px-3 py-1">{{ genre }}</span>
+            {% endfor %}
+          </div>
+
+          {% if detail.provider_badges %}
+            <div class="mt-5 flex flex-wrap items-center gap-2">
+              <span class="text-xs font-black uppercase text-zinc-500">Players</span>
+              {% for badge in detail.provider_badges %}
+                <span class="rounded-full border border-gold-400/15 bg-gold-400/10 px-3 py-1 text-xs font-black uppercase text-gold-300">
+                  {{ badge.label }}{% if badge.status_label != "Disponivel" %} · {{ badge.status_label }}{% endif %}
+                </span>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if detail.sinopse %}
+            <p class="mt-6 max-w-3xl text-lg leading-8 text-zinc-200">{{ detail.sinopse }}</p>
+          {% else %}
+            <p class="mt-6 max-w-3xl text-lg leading-8 text-zinc-400">
+              Sinopse indisponivel no momento.
+            </p>
+          {% endif %}
+
+          {% if metadata_error %}
+            {% include "components/metadata_notice.html" with message=metadata_error %}
+          {% endif %}
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a class="sinema-button-primary" href="{{ player_url }}">
+              Assistir
+            </a>
+            <div class="min-w-44">
+              {% include "biblioteca/partials/favorite_button.html" with media=media %}
+            </div>
+            <div class="min-w-56">
+              {% include "biblioteca/partials/list_control.html" with media=media %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+{% endblock %}

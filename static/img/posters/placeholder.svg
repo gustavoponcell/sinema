@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Poster indisponivel">
+  <rect width="400" height="600" fill="#10141b"/>
+  <rect x="34" y="34" width="332" height="532" rx="18" fill="#151a23" stroke="#ffd700" stroke-opacity=".18" stroke-width="2"/>
+  <circle cx="200" cy="238" r="66" fill="#c41e3a"/>
+  <path d="M110 364h180v16H110zm38 40h104v12H148z" fill="#ffd700"/>
+  <text x="200" y="506" text-anchor="middle" fill="#ffd700" font-family="Arial, sans-serif" font-size="46" font-weight="700">S</text>
+</svg>

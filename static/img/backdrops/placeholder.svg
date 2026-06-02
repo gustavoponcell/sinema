@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Backdrop indisponivel</title>
+  <desc id="desc">Fundo escuro abstrato do Sínema para metadados sem backdrop.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070707"/>
+      <stop offset="0.48" stop-color="#161616"/>
+      <stop offset="1" stop-color="#2a1411"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect x="120" y="120" width="1360" height="660" rx="28" fill="#ffffff" opacity="0.035"/>
+  <path d="M120 620h1360v160H120z" fill="#f45d48" opacity="0.08"/>
+  <text x="130" y="735" fill="#ffd700" font-family="Arial, sans-serif" font-size="54" font-weight="700">Sínema</text>
+</svg>

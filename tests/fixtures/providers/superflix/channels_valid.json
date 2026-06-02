@@ -1,0 +1,40 @@
+{
+  "channels": [
+    {
+      "id": "sportv",
+      "name": "Sport TV",
+      "description": "Canal de esportes",
+      "logo_url": "/logos/sport-tv.png",
+      "embed_url": "https://superflixapi.best/canal/sportv",
+      "category": "Esportes",
+      "is_active": true
+    },
+    {
+      "id": "noticias",
+      "name": "Noticias 24h",
+      "description": "Jornalismo ao vivo",
+      "logo_url": "https://cdn.example.test/noticias.png",
+      "embed_url": "https://superflixapi.best/canal/noticias",
+      "category": "Noticias",
+      "is_active": true
+    },
+    {
+      "id": "series",
+      "name": "Series TV",
+      "description": "Series ao vivo",
+      "logo_url": "https://cdn.example.test/series.png",
+      "embed_url": "https://superflixapi.best/canal/series",
+      "category": "Séries",
+      "is_active": true
+    },
+    {
+      "id": "variedades",
+      "name": "Variedades TV",
+      "description": "Programacao variada",
+      "logo_url": "https://cdn.example.test/variedades.png",
+      "embed_url": "https://superflixapi.best/canal/variedades",
+      "category": "Variedades",
+      "is_active": true
+    }
+  ]
+}

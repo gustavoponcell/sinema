@@ -1,0 +1,21 @@
+{% extends "core/debug/base.html" %}
+
+{% block debug_content %}
+<section class="rounded-lg border border-zinc-800 bg-zinc-900/70 p-5">
+    <h2 class="text-xl font-semibold">Canais</h2>
+    <dl class="mt-4 grid gap-2 text-sm md:grid-cols-3">
+        <div><dt class="text-zinc-400">Filtro adulto ativo</dt><dd>{{ adult_filter_enabled|yesno:"sim,nao" }}</dd></div>
+        <div><dt class="text-zinc-400">Status da API</dt><dd>{{ api_status }}</dd></div>
+        <div><dt class="text-zinc-400">Cache de lista</dt><dd>{{ channel_cache.cache_key|default:"sem cache" }}</dd></div>
+        <div><dt class="text-zinc-400">Canais antes do filtro</dt><dd>{{ channel_stats.before }}</dd></div>
+        <div><dt class="text-zinc-400">Canais depois do filtro</dt><dd>{{ channel_stats.after }}</dd></div>
+        <div><dt class="text-zinc-400">Canais bloqueados</dt><dd>{{ channel_stats.blocked }}</dd></div>
+        <div><dt class="text-zinc-400">Categorias antes do filtro</dt><dd>{{ category_stats.before }}</dd></div>
+        <div><dt class="text-zinc-400">Categorias depois do filtro</dt><dd>{{ category_stats.after }}</dd></div>
+        <div><dt class="text-zinc-400">Categorias bloqueadas</dt><dd>{{ category_stats.blocked }}</dd></div>
+    </dl>
+    {% if channel_stats.error or category_stats.error %}
+        <p class="mt-4 rounded border border-red-900 bg-red-950/40 p-3 text-sm">Cache invalido: {{ channel_stats.error }} {{ category_stats.error }}</p>
+    {% endif %}
+</section>
+{% endblock %}

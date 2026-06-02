@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} - Sínema{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-[1440px] px-6 py-12">
+    {% include "components/empty_state.html" with title=title description=message %}
+  </section>
+{% endblock %}

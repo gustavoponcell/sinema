@@ -1,0 +1,1 @@
+"""Integracoes app admin registrations."""

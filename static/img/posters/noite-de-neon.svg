@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Poster ficticio Noite de Neon">
+  <rect width="400" height="600" fill="#050506"/>
+  <path d="M68 120h264v360H68z" fill="#181b22"/>
+  <path d="M92 150h216v300H92z" fill="#0a0b0f"/>
+  <path d="m112 442 72-212 104 212z" fill="#f45d48"/>
+  <path d="M54 84h232v18H54zm0 31h160v12H54zM54 512h292v5H54z" fill="#f8c14a"/>
+</svg>
+

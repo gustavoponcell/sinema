@@ -1,0 +1,14 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "id": 550,
+      "title": "Clube da Luta",
+      "release_date": "1999-10-15",
+      "poster_path": "/poster-movie.jpg",
+      "backdrop_path": "/backdrop-movie.jpg",
+      "overview": "Resultado de busca de filme."
+    }
+  ],
+  "total_pages": 1
+}

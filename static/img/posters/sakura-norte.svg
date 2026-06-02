@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Poster ficticio Sakura Norte">
+  <rect width="400" height="600" fill="#101014"/>
+  <path d="M0 0h400v600H0z" fill="#0f172a"/>
+  <circle cx="260" cy="180" r="76" fill="#f45d48"/>
+  <path d="M42 428c85-120 166-168 316-202v374H42z" fill="#48d597"/>
+  <path d="M56 78h224v18H56zm0 31h142v12H56zM56 500h286v5H56zm0 24h198v5H56z" fill="#fff" opacity=".86"/>
+</svg>
+

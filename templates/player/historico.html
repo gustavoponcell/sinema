@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Historico - Sínema{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-[1440px] px-6 py-8">
+    <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="sinema-section-kicker">Area pessoal</p>
+        <h1 class="sinema-title-gradient mt-2 text-4xl font-black md:text-6xl">Historico</h1>
+      </div>
+      <form
+        method="post"
+        action="{% url 'player:limpar_historico' %}"
+        hx-post="{% url 'player:limpar_historico' %}"
+        hx-target="#historico-list"
+        hx-swap="outerHTML"
+        hx-confirm="Limpar todo o historico local?"
+        onsubmit="return confirm('Limpar todo o historico local?');"
+      >
+        {% csrf_token %}
+        <button class="rounded-lg border border-red-400/30 px-4 py-3 text-sm font-bold text-red-300 transition hover:bg-red-400/10" type="submit">
+          Limpar historico
+        </button>
+      </form>
+    </div>
+
+    {% include "player/partials/history_list.html" with historico=historico %}
+  </section>
+{% endblock %}

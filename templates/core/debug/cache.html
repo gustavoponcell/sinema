@@ -1,0 +1,38 @@
+{% extends "core/debug/base.html" %}
+
+{% block debug_content %}
+<section class="rounded-lg border border-zinc-800 bg-zinc-900/70 p-5">
+    <h2 class="text-xl font-semibold">Cache</h2>
+    <div class="mt-4 grid gap-3 text-sm md:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded border border-zinc-800 p-3">Catalogo: {{ valid_catalog }} validos / {{ expired_catalog }} expirados</div>
+        <div class="rounded border border-zinc-800 p-3">Busca: {{ valid_search }} validos / {{ expired_search }} expirados</div>
+        <div class="rounded border border-zinc-800 p-3">Metadados: {{ valid_metadata }} validos / {{ expired_metadata }} expirados</div>
+        <div class="rounded border border-zinc-800 p-3">Temporadas: {{ valid_seasons }} validos / {{ expired_seasons }} expirados</div>
+    </div>
+</section>
+
+<section class="mt-6 rounded-lg border border-zinc-800 bg-zinc-900/70 p-5">
+    <h3 class="text-lg font-semibold">Limpeza manual</h3>
+    <div class="mt-4 flex flex-wrap gap-2">
+        <form method="post" action="{% url 'sinema_debug:clear_cache' %}">{% csrf_token %}<input type="hidden" name="target" value="busca"><button class="rounded border border-zinc-700 px-3 py-2 hover:border-amber-300" type="submit">Limpar busca</button></form>
+        <form method="post" action="{% url 'sinema_debug:clear_cache' %}">{% csrf_token %}<input type="hidden" name="target" value="metadados"><button class="rounded border border-zinc-700 px-3 py-2 hover:border-amber-300" type="submit">Limpar metadados</button></form>
+        <form method="post" action="{% url 'sinema_debug:clear_cache' %}">{% csrf_token %}<input type="hidden" name="target" value="catalogo"><button class="rounded border border-zinc-700 px-3 py-2 hover:border-amber-300" type="submit">Limpar catalogo</button></form>
+        <form method="post" action="{% url 'sinema_debug:clear_cache' %}">{% csrf_token %}<input type="hidden" name="target" value="providers"><button class="rounded border border-zinc-700 px-3 py-2 hover:border-amber-300" type="submit">Limpar providers</button></form>
+        <form method="post" action="{% url 'sinema_debug:clear_cache' %}">{% csrf_token %}<input type="hidden" name="target" value="canais"><button class="rounded border border-zinc-700 px-3 py-2 hover:border-amber-300" type="submit">Limpar canais</button></form>
+    </div>
+</section>
+
+<section class="mt-6 rounded-lg border border-zinc-800 bg-zinc-900/70 p-5">
+    <h3 class="text-lg font-semibold">Grupos</h3>
+    <div class="mt-4 overflow-x-auto">
+        <table class="w-full text-left text-sm">
+            <thead class="text-zinc-400"><tr><th class="py-2">Grupo</th><th>Status</th><th>Total</th><th>Validos</th><th>Expirados</th></tr></thead>
+            <tbody>
+                {% for group in groups %}
+                    <tr class="border-t border-zinc-800"><td class="py-2">{{ group.label }}</td><td>{{ group.status }}</td><td>{{ group.total }}</td><td>{{ group.valid }}</td><td>{{ group.expired }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

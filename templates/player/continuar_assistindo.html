@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Continuar Assistindo - Sínema{% endblock %}
+
+{% block content %}
+  <section class="mx-auto max-w-[1440px] px-6 py-8">
+    <div class="mb-6">
+      <p class="sinema-section-kicker">Area pessoal</p>
+      <h1 class="sinema-title-gradient mt-2 text-4xl font-black md:text-6xl">Continuar Assistindo</h1>
+      <p class="mt-3 max-w-2xl text-sm leading-6 text-zinc-400">
+        Retome filmes recentes e episodios salvos localmente neste computador.
+      </p>
+    </div>
+
+    {% if items %}
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {% for item in items %}
+          {% include "player/partials/continue_card.html" with item=item %}
+        {% endfor %}
+      </div>
+    {% else %}
+      {% include "components/empty_state.html" with title="Nada para continuar" description="Abra um filme ou episodio pelo player para ele aparecer aqui." %}
+    {% endif %}
+  </section>
+{% endblock %}

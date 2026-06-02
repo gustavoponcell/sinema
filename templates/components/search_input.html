@@ -1,0 +1,17 @@
+<form class="{{ class|default:'w-full' }}" role="search" action="{% url 'catalogo:buscar' %}" method="get">
+  <label class="sr-only" for="{{ input_id|default:'site-search' }}">Buscar no Sínema</label>
+  <div class="flex gap-2 rounded-xl border border-gold-400/10 bg-cinema-850/80 p-1 shadow-inner shadow-black/30">
+    <input
+      id="{{ input_id|default:'site-search' }}"
+      name="q"
+      type="search"
+      value="{{ query|default:'' }}"
+      placeholder="{{ placeholder|default:'Buscar filmes, séries, animes...' }}"
+      class="min-h-11 min-w-0 flex-1 rounded-lg border border-transparent bg-black/25 px-4 text-sm text-white placeholder:text-zinc-500 transition focus:border-gold-400"
+      autocomplete="off"
+    >
+    <button class="sinema-button-primary min-h-11 px-4 py-2" type="submit">
+      Buscar
+    </button>
+  </div>
+</form>

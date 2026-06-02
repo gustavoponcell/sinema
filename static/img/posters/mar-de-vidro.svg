@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" role="img" aria-label="Poster ficticio Mar de Vidro">
+  <rect width="400" height="600" fill="#06121a"/>
+  <path d="M0 330c80-42 145-42 210 0s126 42 190 0v270H0z" fill="#38bdf8"/>
+  <path d="M0 390c90-38 148-30 210 0s118 38 190 0v210H0z" fill="#0f172a" opacity=".86"/>
+  <path d="M64 86h220v18H64zm0 30h120v12H64zM64 500h280v5H64zm0 24h210v5H64z" fill="#fff" opacity=".85"/>
+</svg>
+
