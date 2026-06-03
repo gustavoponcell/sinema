@@ -174,7 +174,3 @@ npm run build
 - [Manutenção local](docs/MANUTENCAO_LOCAL.md)
 - [Qualidade e testes](docs/QUALIDADE_E_TESTES.md)
 - [Painel de diagnóstico](docs/PAINEL_DIAGNOSTICO.md)
-
-## Licença
-
-Licença ainda não definida. Escolha uma licença antes de uso público ou colaboração aberta.
